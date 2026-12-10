@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnotherMonitor · Lachlan Tam</title>
+<meta name="description" content="My handwriting notes app for a stylus tablet. Try the pen and shape snapping.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="mark" href="../" aria-label="Home">LT<span class="dot"></span></a>
+  <a class="back" href="../#work"><span>←</span> All work</a>
+</header>
+
+<main id="content">
+<section class="p-hero wrap">
+  <p class="kicker mono">Android app · Kotlin · in daily use</p>
+  <h1 class="p-title reveal">AnotherMonitor: <em>paper</em> that I wrote myself</h1>
+  <p class="p-lede reveal">A handwriting notes app for my stylus tablet, built for the way I actually study: past papers, worksheets and textbooks as PDFs, worked through by hand.</p>
+  <dl class="p-meta reveal">
+    <div><dt>Role</dt><dd>Design and build, solo</dd></div>
+    <div><dt>Platform</dt><dd>Android tablet with an S Pen</dd></div>
+    <div><dt>Plus</dt><dd>A tiny Mac server for PDFs</dd></div>
+    <div><dt>Status</dt><dd>My everyday notebook</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" aria-label="Try the pen">
+  <div class="panel ink-demo reveal" id="demo">
+    <div class="panel-head">
+      <div class="chips" role="group" aria-label="Pen">
+        <button class="chip" data-pen="fountain" aria-pressed="true">fountain</button>
+        <button class="chip" data-pen="ballpoint" aria-pressed="false">ballpoint</button>
+        <button class="chip" data-pen="highlighter" aria-pressed="false">highlighter</button>
+      </div>
+      <div class="chips" role="group" aria-label="Colour">
+        <button class="swatch-btn" data-col="--ink" aria-label="Ink" aria-pressed="true"></button>
+        <button class="swatch-btn" data-col="--cobalt" aria-label="Blue" aria-pressed="false"></button>
+        <button class="swatch-btn" data-col="--amber" aria-label="Amber" aria-pressed="false"></button>
+        <button class="swatch-btn" data-col="--green" aria-label="Green" aria-pressed="false"></button>
+      </div>
+      <div class="chips" role="group" aria-label="Paper">
+        <button class="chip" data-paper="dotted" aria-pressed="true">dotted</button>
+        <button class="chip" data-paper="lined" aria-pressed="false">lined</button>
+        <button class="chip" data-paper="blank" aria-pressed="false">blank</button>
+      </div>
+      <div class="chips">
+        <button class="chip" id="undo">undo</button>
+        <button class="chip" id="clear">clear</button>
+      </div>
+    </div>
+    <div style="position:relative">
+      <canvas id="pad" aria-label="A drawing surface. Draw with a mouse, finger or stylus."></canvas>
+      <span class="toast" id="toast">snapped</span>
+    </div>
+  </div>
+  <p class="note-hand" style="margin-top:14px">try it: draw a rough circle, line or box and hold still at the end. It snaps, like in the app.</p>
+</section>
+
+<section class="p-section wrap">
+  <div class="two-col">
+    <div class="prose reveal">
+      <h2>Why build a notes app?</h2>
+      <p class="big">I spend most of my study time writing on past papers. Every app I tried was either slow to ink or clumsy with PDFs.</p>
+      <p>So I wrote the one I wanted. Ink draws straight to the screen with low latency, a mark scheme can sit beside the paper in split view, and a PDF on my Mac is two taps away.</p>
+    </div>
+    <div class="prose reveal">
+      <h2>What I learnt</h2>
+      <p>Handwriting is unforgiving: a stroke that lags by a few frames feels wrong immediately, so most of the work went into the drawing path. The rest went into small gestures that remove friction: scribble to erase, two-finger tap to undo, pull past the last page for a new one.</p>
+      <p>The app also logs its own slow operations and crashes, so I can fix bugs without having to remember what happened.</p>
+    </div>
+  </div>
+</section>
+
+<section class="p-section wrap" style="padding-top:0">
+  <div class="section-head"><span class="idx mono">→</span><h2 class="reveal">Inside the app</h2></div>
+  <ul class="list-feat reveal">
+    <li><strong>Pens that feel like pens</strong>Fountain, ballpoint, brush, pencil and highlighter, with pressure and a row of favourites.</li>
+    <li><strong>Text pen</strong>Write normally and, when you pause, the handwriting turns into typed text. Undo brings the ink back.</li>
+    <li><strong>Shape snapping</strong>Hold the pen still at the end of a line, circle, rectangle or triangle and it straightens.</li>
+    <li><strong>Lasso</strong>Move, resize, rotate, recolour, or turn a selection of handwriting into text.</li>
+    <li><strong>Split view</strong>Two notebooks side by side or stacked, with a divider that drags from 25:75 to 75:25.</li>
+    <li><strong>PDFs and scanning</strong>Import a past paper with blank working pages between its pages, or scan a paper workbook with the camera.</li>
+    <li><strong>Get PDF from Mac</strong>Browse a folder on my Mac and import in two taps: directly on home Wi-Fi, encrypted, or over Tailscale when I'm out.</li>
+    <li><strong>Paper</strong>Lined, squared, dotted, Cornell notes, planners, music staff, and infinite chalkboard pages.</li>
+  </ul>
+</section>
+
+<a class="next wrap" href="personal-app.html"><span class="mono">Next project</span><span class="t">A personal app, in modules</span></a>
+</main>
+
+<footer class="foot wrap mono">
+  <span>© <span id="yr">2026</span> Lachlan Tam</span>
+  <a href="../">Back to the home page</a>
+</footer>
+
+<script src="common.js"></script>
+<script src="anothermonitor.js"></script>
+</body>
+</html>

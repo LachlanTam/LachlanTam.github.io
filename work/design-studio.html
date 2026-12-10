@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnificent Design Agency · Lachlan Tam</title>
+<meta name="description" content="The small design studio I co-founded. Restyle a demo site with a design-token playground.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="mark" href="../" aria-label="Home">LT<span class="dot"></span></a>
+  <a class="back" href="../#work"><span>←</span> All work</a>
+</header>
+
+<main id="content">
+<section class="p-hero wrap">
+  <p class="kicker mono">Studio · co-founder</p>
+  <h1 class="p-title reveal">Magnificent <em>Design Agency</em></h1>
+  <p class="p-lede reveal">A small studio I run with a friend, making websites and taking photographs for local businesses and not-for-profits.</p>
+  <dl class="p-meta reveal">
+    <div><dt>Role</dt><dd>Co-founder · design and build</dd></div>
+    <div><dt>Tools</dt><dd>Figma · InDesign · HTML and CSS</dd></div>
+    <div><dt>Clients</dt><dd>Local businesses and not-for-profits</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" aria-label="Design playground">
+  <div class="panel reveal">
+    <div class="panel-head">
+      <div class="chips" role="group" aria-label="Palette">
+        <button class="chip" data-pal="0" aria-pressed="true">bakery</button>
+        <button class="chip" data-pal="1" aria-pressed="false">surf club</button>
+        <button class="chip" data-pal="2" aria-pressed="false">bookshop</button>
+        <button class="chip" data-pal="3" aria-pressed="false">clinic</button>
+      </div>
+      <div class="chips" role="group" aria-label="Type">
+        <button class="chip" data-type="serif" aria-pressed="true">serif</button>
+        <button class="chip" data-type="sans" aria-pressed="false">sans</button>
+        <button class="chip" data-type="mono" aria-pressed="false">mono</button>
+      </div>
+      <div class="chips" role="group" aria-label="Corners">
+        <button class="chip" data-rad="0" aria-pressed="false">sharp</button>
+        <button class="chip" data-rad="12" aria-pressed="true">soft</button>
+        <button class="chip" data-rad="999" aria-pressed="false">round</button>
+      </div>
+    </div>
+    <div class="mock" id="mock">
+      <div class="mock-nav"><b id="m-name">Corner Loaf</b><span><i>Menu</i><i>Visit</i><i>Order</i></span></div>
+      <h3 id="m-h">Bread worth getting up early for.</h3>
+      <p id="m-p">Sourdough, pastries and coffee from 6 am, baked on the corner since before the corner had a name.</p>
+      <span class="cta" id="m-cta">See today's bake</span>
+      <div class="tiles"><div></div><div></div><div></div></div>
+    </div>
+  </div>
+  <p class="note-hand" style="margin-top:14px">one layout, four businesses: the system does the work. (Made-up clients, for the demo.)</p>
+</section>
+
+<section class="p-section wrap">
+  <div class="two-col">
+    <div class="prose reveal">
+      <h2>How we work</h2>
+      <p class="big">Small organisations need a site that looks like them, loads fast, and that they can keep up to date themselves.</p>
+      <p>I like to start from a few tokens (colours, type, spacing, corner radius) and build every page from the same parts. Changing a brand then means changing a handful of values, which is exactly what the playground above does.</p>
+    </div>
+    <div class="prose reveal">
+      <h2>Photography</h2>
+      <p>Most local businesses don't have good photos of their own space, and stock photos never look right. So we shoot the shopfront, the people and the product ourselves, and design around those pictures.</p>
+      <p>Formatting and editing articles for a school publication in InDesign taught me most of the typography.</p>
+    </div>
+  </div>
+</section>
+
+<a class="next wrap" href="vault-tools.html"><span class="mono">Next project</span><span class="t">Tools for my own notes</span></a>
+</main>
+
+<footer class="foot wrap mono">
+  <span>© <span id="yr">2026</span> Lachlan Tam</span>
+  <a href="../">Back to the home page</a>
+</footer>
+
+<script src="common.js"></script>
+<script src="design-studio.js"></script>
+</body>
+</html>

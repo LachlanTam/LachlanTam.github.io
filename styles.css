@@ -182,6 +182,15 @@ h3 { font: 600 22px/1.25 var(--serif); letter-spacing: -.01em; margin: 0 0 10px;
 }
 .card.reveal.in { transition: transform .25s ease-out, opacity .9s, box-shadow .3s; }
 .card:hover { box-shadow: 0 24px 60px -20px #1d202655; }
+.card { position: relative; cursor: pointer; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a.stretch::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 20px; }
+.card:hover h3 a, .card h3 a:focus-visible { color: var(--cobalt); }
+.card h3 a:focus-visible { outline: none; }
+.card:has(a:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+.explore { display: inline-flex; gap: 6px; margin-top: 12px; color: var(--cobalt); }
+.explore span { transition: transform .3s cubic-bezier(.3,1.6,.4,1); display: inline-block; }
+.card:hover .explore span { transform: translateX(6px); }
 .card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
 .card-body { padding: 24px 26px 26px; }
 .kicker { color: var(--cobalt); margin: 0 0 8px; }

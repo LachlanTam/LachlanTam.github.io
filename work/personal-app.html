@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A personal app, in modules · Lachlan Tam</title>
+<meta name="description" content="A modular personal iPhone and Mac app with a cat mascot. Try the interactive mock-up.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="mark" href="../" aria-label="Home">LT<span class="dot"></span></a>
+  <a class="back" href="../#work"><span>←</span> All work</a>
+</header>
+
+<main id="content">
+<section class="p-hero wrap">
+  <p class="kicker mono">iPhone + Mac app · SwiftUI · in progress</p>
+  <h1 class="p-title reveal">One app for the <em>boring parts</em> of my week</h1>
+  <p class="p-lede reveal">A personal app made of small modules: a study timer, my day at a glance, flashcards from my notes, quick capture, and a spoken briefing for the bus. Misty lives in it.</p>
+  <dl class="p-meta reveal">
+    <div><dt>Role</dt><dd>Design and build</dd></div>
+    <div><dt>Stack</dt><dd>SwiftUI · Swift packages · SQLite</dd></div>
+    <div><dt>Runs on</dt><dd>iPhone and Mac</dd></div>
+    <div><dt>Status</dt><dd>Designed, now being built</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" aria-label="Interactive preview">
+  <div class="phone-stage">
+    <div class="phone reveal" aria-label="An interactive mock-up of the app">
+      <div class="screen" id="screen">
+        <div class="island"></div>
+        <div class="app-misty" id="app-misty"><img src="../assets/misty-idle.webp" alt="" width="240" height="240"></div>
+
+        <div class="app-view on" data-view="today">
+          <span class="sub">Thursday</span><h4>Today</h4>
+          <div class="row"><span class="dot" style="background:#2E5BB0"></span>Physics: Module 6 questions<span class="t">4:00</span></div>
+          <div class="row"><span class="dot" style="background:#8A600F"></span>Sax practice, scales and étude<span class="t">5:15</span></div>
+          <div class="row"><span class="dot" style="background:#4F6B2A"></span>Robotics build night<span class="t">6:30</span></div>
+          <div class="row"><span class="dot" style="background:#5E6570"></span>Maths Ext 2: complex numbers<span class="t">8:00</span></div>
+        </div>
+
+        <div class="app-view" data-view="timer">
+          <span class="sub">Focus</span><h4>Study timer</h4>
+          <svg class="ring" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#5E657022" stroke-width="12"/>
+            <circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="#2E5BB0" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="540.35" stroke-dashoffset="0"/>
+          </svg>
+          <div class="big-time" id="clock">25:00</div>
+          <button class="app-btn" id="go">Start</button>
+        </div>
+
+        <div class="app-view" data-view="cards">
+          <span class="sub">From my notes</span><h4>Flashcards</h4>
+          <div class="flash" id="flash" role="button" tabindex="0" aria-label="Flashcard, press to flip">
+            <div class="flash-inner">
+              <div class="flash-face front"><small>Physics</small><span id="fq"></span></div>
+              <div class="flash-face back"><small>Answer</small><span id="fa"></span></div>
+            </div>
+          </div>
+          <button class="app-btn" id="nextcard">Next card</button>
+        </div>
+
+        <div class="app-view" data-view="capture">
+          <span class="sub">Inbox</span><h4>Quick capture</h4>
+          <form id="capform"><input class="cap-input" id="cap" placeholder="Type a thought and press return" autocomplete="off"></form>
+          <div class="cap-list" id="caplist" style="margin-top:10px">
+            <div class="row">Ask about the FTC field booking</div>
+            <div class="row">Book idea: a sax étude a week</div>
+          </div>
+        </div>
+
+        <div class="app-view" data-view="brief">
+          <span class="sub">For the bus</span><h4>Morning brief</h4>
+          <svg width="100%" height="90" viewBox="0 0 260 90" id="wave" aria-hidden="true"></svg>
+          <p style="font-size:14px;line-height:1.5;color:#4B505A" id="script">Good morning. You have physics questions at four, sax at quarter past five, and build night after that. It's 24 degrees and sunny.</p>
+          <button class="app-btn" id="play">Play</button>
+        </div>
+
+        <nav class="tabbar" aria-label="App modules">
+          <button data-tab="today" aria-pressed="true"><span class="ic"></span>Today</button>
+          <button data-tab="timer" aria-pressed="false"><span class="ic"></span>Timer</button>
+          <button data-tab="cards" aria-pressed="false"><span class="ic"></span>Cards</button>
+          <button data-tab="capture" aria-pressed="false"><span class="ic"></span>Capture</button>
+          <button data-tab="brief" aria-pressed="false"><span class="ic"></span>Brief</button>
+        </nav>
+      </div>
+    </div>
+    <div class="prose reveal">
+      <p class="note-hand">tap the tabs: Misty moves to a new spot on every screen</p>
+      <p class="big">Every feature is its own module. The app is just a shell that hosts them.</p>
+      <p>Misty, my cat, is the mascot. In the real app she moves between "spots" on each screen, based on her favourite real places at home, and her mood follows what I'm doing: watching while I study, zoomies when I finish a session, begging for attention when I've been idle too long.</p>
+      <p>This preview is a web mock-up of the design, not the app itself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="p-section wrap">
+  <div class="two-col">
+    <div class="reveal">
+      <h2>How it's built</h2>
+      <div class="mod-map">
+        <div class="core"><b>App shell</b>navigation, settings, Misty</div>
+        <div><b>Today</b>calendar + tasks</div>
+        <div><b>Timer</b>focus sessions</div>
+        <div><b>Flashcards</b>from my notes</div>
+        <div><b>Capture</b>inbox</div>
+        <div><b>Brief</b>spoken summary</div>
+        <div><b>Reading</b>condenser</div>
+      </div>
+    </div>
+    <div class="prose reveal">
+      <h2>Principles</h2>
+      <p><strong>Small, separate modules.</strong> Each feature is a Swift package with its logic kept apart from its screens, so the logic can be tested on any computer, not just a Mac with a simulator.</p>
+      <p><strong>Checked by machines first.</strong> Strict concurrency checking, warnings treated as errors, a linter, a formatter and property-based tests run on every change. When the same review comment comes up twice, it becomes a lint rule instead.</p>
+      <p><strong>Mine, not a product.</strong> It only has to work for one person, so it can be opinionated about exactly how I like to study.</p>
+    </div>
+  </div>
+</section>
+
+<a class="next wrap" href="schoolroute.html"><span class="mono">Next project</span><span class="t">SchoolRoute</span></a>
+</main>
+
+<footer class="foot wrap mono">
+  <span>© <span id="yr">2026</span> Lachlan Tam</span>
+  <a href="../">Back to the home page</a>
+</footer>
+
+<script src="common.js"></script>
+<script src="personal-app.js"></script>
+</body>
+</html>
