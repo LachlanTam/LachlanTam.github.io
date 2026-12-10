@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lachlan Tam</title>
+<meta name="description" content="Lachlan Tam: student engineer in Sydney. Robotics, a smartphone gait study, apps I build for myself, and the alto saxophone.">
+<meta property="og:title" content="Lachlan Tam">
+<meta property="og:description" content="Student engineer in Sydney. Robotics, sensors, software and the saxophone.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F0E5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="mark" href="#top" aria-label="Back to top">LT<span class="dot"></span></a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#robotics">Robotics</a>
+    <a href="#music">Music</a>
+    <a href="#record">Record</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-name">
+  <canvas id="trace" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow mono"><span class="live"></span> signal · thigh-pocket IMU · 100 Hz</p>
+    <h1 id="hero-name" class="name" aria-label="Lachlan Tam">
+      <span class="name-line" data-split>Lachlan</span>
+      <span class="name-line italic" data-split>Tam</span>
+    </h1>
+    <p class="lede">I build things that <em class="hl">measure</em>, things that <em class="hl">move</em>, and I play the alto&nbsp;saxophone. Student engineer in Sydney, HSC class of 2027.</p>
+    <p class="hint hand">move your mouse: the trace speeds up as you “walk” ↗</p>
+  </div>
+  <button class="misty misty-hero" id="misty-hero" type="button" aria-label="Misty the cat. Press to make her jump.">
+    <img src="assets/misty-idle.webp" alt="" width="240" height="240" data-idle="assets/misty-idle.webp" data-jump="assets/misty-jump.webp">
+    <span class="tag hand">this is Misty</span>
+  </button>
+  <a class="scroll-cue mono" href="#about">scroll</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about wrap" aria-labelledby="about-h">
+  <div class="section-head">
+    <span class="idx mono">01</span>
+    <h2 id="about-h" class="reveal">About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="big">I like problems where the answer has to survive contact with the real world: a robot that has to drive on competition day, a phone in a pocket that has to tell one step from the next, a note-taking app I use every day for past papers.</p>
+      <p>Most of what I make starts as a fix for my own friction. If I do something by hand three times, I'll usually try to build the tool instead. Away from the screen I'm in the machine shop with my robotics team, on the water dragon boating, or practising sax.</p>
+    </div>
+    <aside class="now reveal" aria-label="What I am doing now">
+      <h3 class="hand">right now —</h3>
+      <ul>
+        <li><span class="mono k">study</span> Year 12: Maths Extension 2, Physics, Chemistry, English Advanced, Economics</li>
+        <li><span class="mono k">build</span> a personal iPhone and Mac app, with Misty as its mascot</li>
+        <li><span class="mono k">research</span> follow-up work on my gait study</li>
+        <li><span class="mono k">music</span> preparing for AMEB Grade 8 saxophone</li>
+        <li><span class="mono k">lead</span> President of my school's Robotics Club and Environment Committee</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="work wrap" aria-labelledby="work-h">
+  <div class="section-head">
+    <span class="idx mono">02</span>
+    <h2 id="work-h" class="reveal">Selected work</h2>
+    <p class="section-note hand">things I've built, measured or shipped</p>
+  </div>
+
+  <div class="cards">
+    <article class="card card-wide tilt reveal">
+      <div class="card-art art-gait" aria-hidden="true">
+        <svg viewBox="0 0 600 180" preserveAspectRatio="none">
+          <path class="g-line" d=""/>
+          <g class="g-marks"></g>
+        </svg>
+        <span class="art-label mono">vertical accel · simulated</span>
+      </div>
+      <div class="card-body">
+        <p class="kicker mono">Research · 2025–26 · AUSSEF entry</p>
+        <h3>Can a phone in your pocket hear you walk?</h3>
+        <p>A smartphone carried loose in a front trouser pocket, recording adults aged 65 and over. I built the iOS (iPhone operating system) recording app and a Python pipeline that finds each heel strike and toe-off, then checked every step against video. The phone timed the <em>rhythm</em> of walking almost perfectly (stride time r&nbsp;=&nbsp;1.00 against film) but not the <em>phase</em> of each step, and I tested whether step-to-step variability tracks the three-metre backwards walk test, a quick falls-risk test.</p>
+        <p class="meta mono">Python · Swift · signal processing · statistics · entered in AUSSEF (Australian Science and Engineering Fair) 2026</p>
+      </div>
+    </article>
+
+    <article class="card tilt reveal">
+      <div class="card-art art-ink" aria-hidden="true">
+        <svg viewBox="0 0 300 150">
+          <path class="ink-word" d="M20 100 C 30 40, 45 40, 48 100 S 70 60, 78 95 S 95 70, 100 96 C 104 110, 120 60, 128 92 S 150 110, 156 80 C 160 60, 172 60, 170 96 C 168 120, 190 70, 198 92 S 220 110, 230 70 L 236 100 M 246 70 C 256 60, 266 70, 262 96 S 280 104, 284 84"/>
+          <path class="ink-under" d="M20 120 Q 150 112 284 118"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="kicker mono">Android app · Kotlin</p>
+        <h3>AnotherMonitor</h3>
+        <p>My handwriting notes app for a stylus tablet, built for doing past papers. Low-latency ink, handwriting that turns into text when you pause, shape snapping, split view for the mark scheme, and one-tap PDF import from my Mac over the home Wi-Fi.</p>
+        <p class="hand aside">this page's cursor trail is the same idea →</p>
+      </div>
+    </article>
+
+    <article class="card tilt reveal">
+      <div class="card-art art-modules" aria-hidden="true">
+        <div class="mod m1">Today</div><div class="mod m2">Timer</div><div class="mod m3">Cards</div>
+        <div class="mod m4">Capture</div><div class="mod m5">Tasks</div><div class="mod m6">Brief</div>
+      </div>
+      <div class="card-body">
+        <p class="kicker mono">iPhone + Mac app · SwiftUI · in progress</p>
+        <h3>A personal app, in modules</h3>
+        <p>One app that runs the boring parts of my week: a study timer, time-blocking from my calendar, flashcards drawn from my notes, quick capture, and a spoken morning briefing for the bus. Each feature is a separate module, and Misty wanders between screens.</p>
+      </div>
+    </article>
+
+    <article class="card tilt reveal">
+      <div class="card-art art-route" aria-hidden="true">
+        <svg viewBox="0 0 300 150">
+          <path class="route r1" d="M20 120 L80 90 L120 100 L170 50 L240 60 L280 30"/>
+          <path class="route r2" d="M20 30 L70 60 L120 100 L190 110 L280 120"/>
+          <g class="stops"><circle cx="20" cy="120" r="5"/><circle cx="80" cy="90" r="5"/><circle cx="120" cy="100" r="7"/><circle cx="170" cy="50" r="5"/><circle cx="240" cy="60" r="5"/><circle cx="280" cy="30" r="5"/><circle cx="20" cy="30" r="5"/><circle cx="70" cy="60" r="5"/><circle cx="190" cy="110" r="5"/><circle cx="280" cy="120" r="5"/></g>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="kicker mono">GovHack 2025 · Honourable Mention</p>
+        <h3>SchoolRoute</h3>
+        <p>A 48-hour open-data hackathon entry that re-plans school bus networks around where students actually live and travel.</p>
+      </div>
+    </article>
+
+    <article class="card tilt reveal">
+      <div class="card-art art-design" aria-hidden="true">
+        <div class="swatch s1"></div><div class="swatch s2"></div><div class="swatch s3"></div>
+        <div class="frame"><span></span><span></span><span></span></div>
+      </div>
+      <div class="card-body">
+        <p class="kicker mono">Studio · co-founder</p>
+        <h3>Magnificent Design Agency</h3>
+        <p>Websites and photography for local businesses and not-for-profits, run with a friend. Figma for the mock-ups, InDesign for print.</p>
+      </div>
+    </article>
+
+    <article class="card card-wide tilt reveal">
+      <div class="card-art art-tools" aria-hidden="true">
+        <pre class="mono term"><span class="p">$</span> vault_check --profile life-vault
+<span class="ok">✓</span> 214 notes · 0 errors
+<span class="ok">✓</span> no code in vault
+<span class="w">!</span> 2 links to planned notes</pre>
+      </div>
+      <div class="card-body">
+        <p class="kicker mono">Python · automation</p>
+        <h3>Tools for my own notes</h3>
+        <p>I keep school and life in two Obsidian vaults, and AI agents help maintain them. I wrote the checks that every change has to pass, plus exporters that pull my school's Google Classroom into my notes.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ROBOTICS -->
+<section id="robotics" class="robotics" aria-labelledby="robo-h">
+  <svg class="gear gear-a" viewBox="0 0 100 100" aria-hidden="true"><path d=""/></svg>
+  <svg class="gear gear-b" viewBox="0 0 100 100" aria-hidden="true"><path d=""/></svg>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx mono">03</span>
+      <h2 id="robo-h" class="reveal">Robotics</h2>
+      <p class="section-note hand">CNC, lathe, CAD, and a lot of zip ties</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><span class="num" data-count="63">0</span><span class="lbl">students in the Robotics Club I run, Years 8 to 12</span></div>
+      <div class="stat reveal"><span class="num" data-count="7">0</span><span class="lbl">new teams founded: one FIRST Tech Challenge, six FIRST LEGO League</span></div>
+      <div class="stat reveal"><span class="num"><span data-count="7">0</span><small>/41</small></span><span class="lbl">at the Southern Cross Regional 2025 with FRC Team 3132</span></div>
+      <div class="stat reveal"><span class="num" data-count="15">0</span><span class="lbl">hours a week in the build season, on the mill, lathe and CAD</span></div>
+    </div>
+
+    <div class="robo-grid">
+      <div class="reveal">
+        <h3>FRC Team 3132 · Macquarie University</h3>
+        <p>On the advanced manufacturing, mechanical and prototyping sub-teams of a FIRST Robotics Competition (FRC) team since 2024. We won the <strong>Regional Engineering Inspiration Award</strong> in 2025 and competed at the <strong>FIRST Championship in Houston</strong>. I also write the team's award submissions and volunteer at national FIRST LEGO League and FIRST Tech Challenge events.</p>
+      </div>
+      <div class="reveal">
+        <h3>Building a club from nothing</h3>
+        <p>When I took over my school's Robotics Club there was no equipment and no competition team. I secured the funding, recruited seven alumni mentors, matched every member to a coding, mechanical or outreach role, and took a competitive driving robot to the UNSW (University of New South Wales) FTC scrimmage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="music wrap" aria-labelledby="music-h">
+  <div class="section-head">
+    <span class="idx mono">04</span>
+    <h2 id="music-h" class="reveal">Music</h2>
+    <p class="section-note hand">press the notes ♪</p>
+  </div>
+
+  <div class="stave-wrap reveal">
+    <svg class="stave" id="stave" viewBox="0 0 1000 200" role="group" aria-label="A short saxophone phrase. Each note can be played.">
+      <g class="lines">
+        <line x1="0" x2="1000" y1="60" y2="60"/><line x1="0" x2="1000" y1="80" y2="80"/>
+        <line x1="0" x2="1000" y1="100" y2="100"/><line x1="0" x2="1000" y1="120" y2="120"/>
+        <line x1="0" x2="1000" y1="140" y2="140"/>
+      </g>
+      <text class="clef" x="14" y="150">𝄞</text>
+      <g id="notes"></g>
+    </svg>
+    <button class="play mono" id="play" type="button">▶ play the phrase</button>
+  </div>
+
+  <div class="music-grid">
+    <div class="reveal">
+      <p class="big">Alto saxophone for about nine years, and roughly 3,000 practice sessions.</p>
+      <p>AMEB (Australian Music Examinations Board) Grade 7 done, Grade 8 in progress. I play in my school's Symphonic Winds and Concert Band, and toured six countries in Eastern Europe in 2024 as one of five saxophonists. Before sax there was piano, to Grade 4.</p>
+    </div>
+    <ul class="music-facts reveal">
+      <li><span class="mono">~9</span> years on sax</li>
+      <li><span class="mono">3k</span> practice sessions</li>
+      <li><span class="mono">6+</span> countries on tour</li>
+      <li><span class="mono">G8</span> next exam</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RECORD -->
+<section id="record" class="record wrap" aria-labelledby="record-h">
+  <div class="section-head">
+    <span class="idx mono">05</span>
+    <h2 id="record-h" class="reveal">Record</h2>
+    <p class="section-note hand">competitions, leadership, work</p>
+  </div>
+
+  <div class="record-grid">
+    <div class="reveal">
+      <h3 class="mono small">Selected awards</h3>
+      <ol class="timeline">
+        <li><span class="yr mono">2025</span><span>Australian Mathematics Competition: <strong>Prize</strong>, top 0.33%</span></li>
+        <li><span class="yr mono">2025</span><span>Australian Defence Force <strong>Future Innovators Award</strong></span></li>
+        <li><span class="yr mono">2025</span><span>FRC Southern Cross Regional: <strong>Engineering Inspiration Award</strong></span></li>
+        <li><span class="yr mono">2025</span><span>International Astronomy and Astrophysics Competition: <strong>Finalist</strong>, top 7%</span></li>
+        <li><span class="yr mono">2025</span><span>GovHack: <strong>Honourable Mention</strong></span></li>
+        <li><span class="yr mono">2025</span><span>Junior Science Olympiad: <strong>High Distinction</strong></span></li>
+        <li><span class="yr mono">2024</span><span>Mathematics Enrichment (Noether): <strong>High Distinction</strong></span></li>
+        <li><span class="yr mono">2023</span><span>EP Science Championship (international): <strong>Silver</strong>, top 5%</span></li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <h3 class="mono small">Leadership</h3>
+      <ul class="plain">
+        <li><strong>Robotics Club</strong>, President</li>
+        <li><strong>Environment Committee</strong>, President: rebuilt it into four sectors and ran a whole-school can-recycling drive with 200+ raffle entries</li>
+        <li><strong>Archives Club</strong>, Vice President: interviewed 60+ alumni for school-history articles</li>
+        <li><strong>STEM Society</strong> and <strong>Engineering Club</strong>, leader and teacher</li>
+        <li>Peer Support Leader and study mentor for younger students</li>
+      </ul>
+      <h3 class="mono small">Work experience</h3>
+      <ul class="plain">
+        <li>Cochlear, Device Analysis Insights team</li>
+        <li>Dementia Research Centre, Macquarie University</li>
+        <li>Stockspot</li>
+      </ul>
+      <h3 class="mono small">Also</h3>
+      <ul class="plain">
+        <li>Duke of Edinburgh's Award: Bronze and Silver, Gold in progress</li>
+        <li>Dragon boating, soccer, running and cycling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx mono">06</span>
+      <h2 id="contact-h" class="reveal">Say hello</h2>
+    </div>
+    <p class="big reveal">The easiest way to reach me is through GitHub.</p>
+    <p class="reveal"><a class="btn" href="https://github.com/LachlanTam">github.com/LachlanTam ↗</a></p>
+  </div>
+  <figure class="misty-sleep" aria-hidden="true">
+    <img src="assets/misty-sleep.webp" alt="" width="240" height="240" loading="lazy">
+    <figcaption class="hand">Misty, off duty</figcaption>
+  </figure>
+</section>
+</main>
+
+<footer class="foot wrap mono">
+  <span>© <span id="yr">2026</span> Lachlan Tam</span>
+  <span>Hand-built in plain HTML, CSS and JavaScript. No trackers.</span>
+</footer>
+
+<!-- Misty walks along the bottom as you scroll: she is the progress bar -->
+<div class="walker" id="walker" aria-hidden="true"><img src="assets/misty-walk.webp" alt="" width="200" height="200"></div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
