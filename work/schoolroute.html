@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolRoute · Lachlan Tam</title>
+<meta name="description" content="A GovHack 2025 entry about re-planning school bus networks. Play with a small bus-stop optimiser.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="mark" href="../" aria-label="Home">LT<span class="dot"></span></a>
+  <a class="back" href="../#work"><span>←</span> All work</a>
+</header>
+
+<main id="content">
+<section class="p-hero wrap">
+  <p class="kicker mono">GovHack 2025 · Honourable Mention</p>
+  <h1 class="p-title reveal">SchoolRoute: buses that go <em>where students are</em></h1>
+  <p class="p-lede reveal">A 48-hour open-data hackathon entry about re-planning school bus networks around where students actually live and travel, rather than around routes drawn years ago.</p>
+  <dl class="p-meta reveal">
+    <div><dt>Event</dt><dd>GovHack 2025, 48 hours</dd></div>
+    <div><dt>Result</dt><dd>Honourable Mention</dd></div>
+    <div><dt>Ingredients</dt><dd>Open government data · optimisation</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" aria-label="Interactive bus stop planner">
+  <div class="panel route-demo reveal">
+    <div class="panel-head">
+      <div class="chips">
+        <button class="chip" id="opt">▶ optimise stops</button>
+        <button class="chip" id="shuffle">new suburb</button>
+        <label class="chip" style="display:flex;gap:8px;align-items:center">stops <input type="range" id="k" min="3" max="9" value="5" aria-label="Number of stops"> <span id="kv">5</span></label>
+      </div>
+      <div class="stat-row">
+        <div><b id="avg">–</b>average walk</div>
+        <div><b id="max">–</b>longest walk</div>
+        <div><b id="len">–</b>bus route</div>
+      </div>
+    </div>
+    <canvas id="map" aria-label="A map of student homes, bus stops and a route. Drag the stops or press optimise."></canvas>
+  </div>
+  <p class="note-hand" style="margin-top:14px">drag the blue stops yourself, then let the optimiser try</p>
+</section>
+
+<section class="p-section wrap">
+  <div class="two-col">
+    <div class="prose reveal">
+      <h2>The idea</h2>
+      <p class="big">School buses carry thousands of students, but their routes change slowly while suburbs change quickly.</p>
+      <p>Governments publish a lot of useful open data: where schools are, how the road network is shaped, how people travel. Our entry asked what a network would look like if you started again from that data, putting stops where students live and joining them into routes that get to school on time.</p>
+    </div>
+    <div class="prose reveal">
+      <h2>The toy above</h2>
+      <p>The demo is a small version of the core trade-off, not the entry itself. Each grey dot is a home. "Optimise" runs k-means clustering: every home joins its nearest stop, each stop moves to the middle of its homes, and that repeats until nothing changes. A greedy nearest-stop route then links the stops to the school.</p>
+      <p>Add stops and walks get shorter, but the bus route gets longer. Finding the balance is the whole problem.</p>
+    </div>
+  </div>
+</section>
+
+<a class="next wrap" href="design-studio.html"><span class="mono">Next project</span><span class="t">Magnificent Design Agency</span></a>
+</main>
+
+<footer class="foot wrap mono">
+  <span>© <span id="yr">2026</span> Lachlan Tam</span>
+  <a href="../">Back to the home page</a>
+</footer>
+
+<script src="common.js"></script>
+<script src="schoolroute.js"></script>
+</body>
+</html>

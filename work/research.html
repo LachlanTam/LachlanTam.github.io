@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a phone in your pocket hear you walk? · Lachlan Tam</title>
+<meta name="description" content="How a smartphone in a trouser pocket finds every heel strike and toe-off: a scroll-through of my gait study's signal pipeline.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="mark" href="../" aria-label="Home">LT<span class="dot"></span></a>
+  <a class="back" href="../#work"><span>←</span> All work</a>
+</header>
+
+<main id="content">
+<section class="p-hero wrap">
+  <p class="kicker mono">Research · 2025–26 · entered in AUSSEF 2026</p>
+  <h1 class="p-title reveal">Can a phone in your pocket <em>hear you walk?</em></h1>
+  <p class="p-lede reveal">A smartphone carried loose in a front trouser pocket, recording adults aged 65 and over. No straps, no lab, no special sensor. The question was whether it could time every step well enough to matter for falls.</p>
+  <dl class="p-meta reveal">
+    <div><dt>Role</dt><dd>Sole researcher, with a mentor</dd></div>
+    <div><dt>Built</dt><dd>iOS recording app · Python pipeline</dd></div>
+    <div><dt>Checked against</dt><dd>120 fps video, frame by frame</dd></div>
+    <div><dt>Entered in</dt><dd>AUSSEF (Australian Science and Engineering Fair) 2026</dd></div>
+  </dl>
+</section>
+
+<section class="p-section wrap" style="padding-top:0">
+  <div class="two-col">
+    <div class="prose reveal">
+      <p class="big">Falls are one of the biggest risks for older adults, and the way someone walks changes before a fall does. Gait labs measure it well, but almost nobody visits one.</p>
+      <p>Almost everybody carries a phone. Its accelerometer and gyroscope record at about 100 times a second, so in principle the phone feels every footfall. In practice it sits loose in a pocket, at an unknown angle, sliding about with the fabric.</p>
+    </div>
+    <div class="prose reveal">
+      <p>Participants walked laps of a 5-metre walkway for three minutes with the phone in their right front pocket while I filmed them. They also did the three-metre backwards walk test (3MBWT), a quick clinical test linked to falls risk.</p>
+      <p>I wrote the app that records the sensors and a four-script Python pipeline that turns the raw numbers into gait events. Scroll down and watch it happen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap wide" aria-label="How the pipeline finds each gait event">
+  <div class="scrolly">
+    <div class="scrolly-fig">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="mono" id="fig-title">raw sensor stream</span>
+          <span class="mono">thigh pocket · 10 s of walking</span>
+        </div>
+        <canvas id="sig" aria-label="An animated chart of the phone's sensor signals, changing as you scroll" role="img"></canvas>
+        <div class="fig-foot">
+          <span class="mono">Signal simulated in your browser. The filter, spectrum and rules are the study's, run live.</span>
+          <span class="stage-dots" id="dots" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps" id="steps">
+      <article class="step" data-step="0"><div class="step-card">
+        <span class="num">STEP 0 · WHAT THE PHONE RECORDS</span>
+        <h3>Three wobbly lines</h3>
+        <p>This is ten seconds of walking as the phone sees it. On top is <strong>vertical acceleration</strong>, in the middle the thigh's <strong>forward swing</strong> (sagittal gyroscope) and at the bottom <strong>yaw</strong>: how fast the body is turning.</p>
+        <p>There's a rhythm in there, but it is buried in fabric rustle and sensor noise.</p>
+      </div></article>
+
+      <article class="step" data-step="1"><div class="step-card">
+        <span class="num">STEP 1 · THE TRUE SAMPLE RATE</span>
+        <h3>Don't trust the clock</h3>
+        <p>The app asks iOS for 100 samples a second, but iOS doesn't promise it. So the pipeline measures every gap between timestamps and takes the <strong>median</strong>.</p>
+        <p class="why">Every time-based result is a count of samples divided by the sample rate. If the phone delivered 96 Hz and I assumed 100, every result would be 4% wrong, silently.</p>
+      </div></article>
+
+      <article class="step" data-step="2"><div class="step-card">
+        <span class="num">STEP 2 · SMOOTHING</span>
+        <h3>Filter twice, lose nothing</h3>
+        <p>A 2nd-order Butterworth low-pass filter at <strong>4.5 Hz</strong> keeps the walking and throws away the rustle. Walking is about two steps a second, so the gait survives along with its first harmonic.</p>
+        <p>An ordinary filter runs one way and arrives late (the amber ghost). Running it <strong>forwards, then backwards</strong> cancels the delay exactly.</p>
+        <p class="why">The whole study is about timing. A filter that shifts every footfall by a few milliseconds would bias every result.</p>
+      </div></article>
+
+      <article class="step" data-step="3"><div class="step-card">
+        <span class="num">STEP 3 · TURNS</span>
+        <h3>Cut out the corners</h3>
+        <p>At the end of each lap the person turns around. That shows up as a large, sustained spike in <strong>yaw rate</strong>. The pipeline cuts the bout there and keeps only the straight half-laps.</p>
+        <p class="why">Turning steps are shorter and lopsided. Leaving them in would make anyone who walked more laps look more "variable", and variability is the outcome.</p>
+      </div></article>
+
+      <article class="step" data-step="4"><div class="step-card">
+        <span class="num">STEP 4 · THE RHYTHM</span>
+        <h3>Listen for the beat</h3>
+        <p>A <strong>power spectral density</strong> asks which rhythms are present and how strongly, the way your ear finds the beat of a song. The tallest peak is the stride rate.</p>
+        <p>It tells the next step roughly how far apart footfalls should be.</p>
+      </div></article>
+
+      <article class="step" data-step="5"><div class="step-card">
+        <span class="num">STEP 5 · TOE-OFF FIRST</span>
+        <h3><span class="key k-to"><i></i>TO</span> Toe-off anchors everything</h3>
+        <p>When the right foot leaves the ground the thigh swings forwards hard: a deep trough in the gyroscope. The pipeline finds those troughs first, at least <strong>0.65 of a stride</strong> apart.</p>
+        <p class="why">The thigh swings once per stride, so this train of troughs can't be confused with the other foot. Every other event is found between two toe-offs.</p>
+      </div></article>
+
+      <article class="step" data-step="6"><div class="step-card">
+        <span class="num">STEP 6 · THE OTHER LEG</span>
+        <h3><span class="key k-oto"><i></i>OTO</span> <span class="key k-oic"><i></i>OIC</span> Feeling the left foot from the right pocket</h3>
+        <p>The phone is on the right leg, but the left foot's lift-off and landing reach it faintly through the pelvis. Between each pair of toe-offs, <strong>opposite toe-off</strong> is the extension peak and <strong>opposite initial contact</strong> the crossing after it.</p>
+        <p>Each event is found on its own, with a threshold scaled to that person's own signal, so one bad event costs one event, not four.</p>
+      </div></article>
+
+      <article class="step" data-step="7"><div class="step-card">
+        <span class="num">STEP 7 · HEEL STRIKE</span>
+        <h3><span class="key k-ic"><i></i>IC</span> Find the thud</h3>
+        <p>Initial contact is the heel hitting the ground. The swing brakes first (the small dip), then within <strong>80 ms</strong> comes the impact: the biggest sharp jolt, above 8 Hz, in vertical acceleration.</p>
+        <p class="why">The smoothed signal is too soft to show a thud, so this step reads the raw signal inside a short window instead.</p>
+      </div></article>
+
+      <article class="step" data-step="8"><div class="step-card">
+        <span class="num">STEP 8 · THE GAIT CYCLE</span>
+        <h3>Four events, one stride</h3>
+        <p>Every stride now reads <span class="key k-ic"><i></i>IC</span> → <span class="key k-oto"><i></i>OTO</span> → <span class="key k-oic"><i></i>OIC</span> → <span class="key k-to"><i></i>TO</span>. The shaded bands are <strong>double support</strong>, when both feet are down: the most stable part of walking, and the one unsteady people stretch out.</p>
+        <p>The order is deliberately not forced. A reliability gate checks it afterwards, so a detector that gets it wrong is visible rather than quietly repaired.</p>
+      </div></article>
+
+      <article class="step" data-step="9"><div class="step-card">
+        <span class="num">STEP 9 · AGAINST THE FILM</span>
+        <h3>The honest part</h3>
+        <p>I timed every event by hand on 120 fps video and compared. <strong>Toe-off passed</strong> its pre-set accuracy criterion. <strong>Heel strike failed</strong> it: the thud smears across the pocket.</p>
+        <p>The phone timed the <em>rhythm</em> of walking almost perfectly (stride time against film, r&nbsp;=&nbsp;1.00) but not the <em>phase</em> of each step (stance share, r&nbsp;=&nbsp;0.18).</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="p-section wrap">
+  <div class="section-head"><span class="idx mono">→</span><h2 class="reveal">What it found</h2></div>
+  <div class="figs reveal">
+    <div><span class="n">1.00</span><span class="l">correlation between phone and film for stride time, across walkers</span></div>
+    <div><span class="n">0.18</span><span class="l">the same for stance share: the phase of each step is out of reach</span></div>
+    <div><span class="n">ρ 0.53</span><span class="l">stride-time variability against 3MBWT time, n = 12, p = 0.080: not supported</span></div>
+  </div>
+  <div class="two-col">
+    <div class="prose reveal">
+      <p class="big">The phone in a pocket is a good metronome and a poor stopwatch.</p>
+      <p>My main hypothesis was that the variability of stride time would track how long someone takes on the backwards walk test. With twelve people it didn't reach significance (Spearman ρ 0.53, p 0.080), though it was much stronger in the pre-set sensitivity analysis without two people (ρ 0.83). That is a reason for a bigger study, not a result.</p>
+    </div>
+    <div class="prose reveal">
+      <p>The things I'm proudest of aren't the numbers. I wrote the analysis plan before looking at the results, and I logged every change to the protocol. I also built reliability gates that test the pipeline's own assumptions, including the riskiest one: which way is "forward" for a phone in a pocket.</p>
+      <p class="note-hand">rhythm: yes · phase: not from a pocket, not yet</p>
+    </div>
+  </div>
+</section>
+
+<a class="next wrap" href="anothermonitor.html"><span class="mono">Next project</span><span class="t">AnotherMonitor</span></a>
+</main>
+
+<footer class="foot wrap mono">
+  <span>© <span id="yr">2026</span> Lachlan Tam</span>
+  <a href="../">Back to the home page</a>
+</footer>
+
+<script src="common.js"></script>
+<script src="research.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools for my own notes · Lachlan Tam</title>
+<meta name="description" content="The report-only checks every AI-proposed change to my notes has to pass. Run a demo in your browser.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="mark" href="../" aria-label="Home">LT<span class="dot"></span></a>
+  <a class="back" href="../#work"><span>←</span> All work</a>
+</header>
+
+<main id="content">
+<section class="p-hero wrap">
+  <p class="kicker mono">Python · automation</p>
+  <h1 class="p-title reveal">Tools that keep <em>my notes</em> honest</h1>
+  <p class="p-lede reveal">I keep school and life in two Obsidian vaults, and AI agents help me maintain them. Agents make mistakes, so every change they propose has to pass a check I wrote.</p>
+  <dl class="p-meta reveal">
+    <div><dt>Role</dt><dd>Design and build</dd></div>
+    <div><dt>Stack</dt><dd>Python standard library · GitHub Actions</dd></div>
+    <div><dt>Runs</dt><dd>On every pull request to either vault</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" aria-label="Run the vault check">
+  <div class="two-col">
+    <div class="panel reveal">
+      <div class="panel-head"><span class="mono">30 People/New friend.md</span><button class="chip" id="fix">fix the note</button></div>
+      <pre class="note-file" id="note"></pre>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><span class="mono">terminal</span><button class="chip" id="run">▶ run the check</button></div>
+      <pre class="term-big" id="term"><span class="p">$</span> <span class="cursor"></span></pre>
+    </div>
+  </div>
+  <p class="note-hand" style="margin-top:14px">run it, fix the note, run it again (an invented note, for the demo)</p>
+</section>
+
+<section class="p-section wrap">
+  <div class="two-col">
+    <div class="prose reveal">
+      <h2>Why a checker?</h2>
+      <p class="big">When an agent gets something wrong, I don't want to correct it twice.</p>
+      <p>Every correction I make becomes a rule somewhere the next agent can't miss: ideally an automatic check, otherwise a line in the instructions agents read first. The vault check is where the automatic ones live.</p>
+      <p>It is deliberately <strong>report-only</strong>: it reads git, never writes to my notes, and never blocks my own backups. On a pull request it checks only what changed, so old problems are never re-reported.</p>
+    </div>
+    <div class="reveal">
+      <h2>What it looks for</h2>
+      <ul class="rules">
+        <li><code>broken-link</code>a link that misses a note by a typo, with a suggestion</li>
+        <li><code>frontmatter</code>note properties that aren't valid</li>
+        <li><code>property-value</code>a value that isn't in the vault's style guide</li>
+        <li><code>privacy-contact</code>something that looks like a phone number or email</li>
+        <li><code>code-in-vault</code>code that belongs in its own repository</li>
+        <li><code>nested-repo</code>a git repository hiding inside a vault</li>
+        <li><code>large-file</code>files that belong in cloud storage</li>
+        <li><code>conflict-marker</code>leftovers from a merge</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<a class="next wrap" href="research.html"><span class="mono">Next project</span><span class="t">Can a phone hear you walk?</span></a>
+</main>
+
+<footer class="foot wrap mono">
+  <span>© <span id="yr">2026</span> Lachlan Tam</span>
+  <a href="../">Back to the home page</a>
+</footer>
+
+<script src="common.js"></script>
+<script src="vault-tools.js"></script>
+</body>
+</html>
